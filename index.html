@@ -41,7 +41,7 @@
       Gallery AI: Photo Edit &amp; Clean
     </div>
     <h1>Privacy Policy</h1>
-    <p>Effective 11 December 2026</p>
+    <p>Effective 31 December 2026</p>
   </div>
 </header>
 
@@ -52,7 +52,7 @@
       <li>Gallery AI has <strong>no internet permission</strong>. It cannot send anything off your phone.</li>
       <li>All AI features (search, text reading, faces, editing, cleanup) run <strong>on your device</strong>.</li>
       <li>We <strong>collect no data</strong>: no accounts, no analytics, no ads, no tracking, no cloud.</li>
-      <li>Everything the app learns about your photos stays on your phone and is deleted when you uninstall it.</li>
+      <li>Everything the app learns about your photos stays on your phone and is deleted when you uninstall it. Your photos stay.</li>
     </ul>
   </section>
 
@@ -68,19 +68,25 @@
     <li>AI descriptions used for search (numeric "embeddings"), and text read from photos</li>
     <li>Face groupings and any names you give to people; pet and scene labels</li>
     <li>Place names, looked up from an offline map file bundled in the app, when your photos contain location</li>
-    <li>Your settings, albums and app preferences</li>
+    <li>Quality measures used to suggest duplicates and blurry photos</li>
+    <li>A list of the photos you chose to shrink, and the copies made from them</li>
+    <li>Your settings, albums and app preferences, including the text and style you last wrote on a photo</li>
   </ul>
-  <p>This information never leaves your device. It is excluded from Android cloud backup and from device-to-device transfer, and it is removed when you uninstall the app or clear its data.</p>
+  <h3>Faces</h3>
+  <p>The app finds faces and turns each one into a list of numbers, only to group photos of the same person on your phone. It does not know who anyone is; names are the ones you type. We never receive face data, and it is not used to train any AI.</p>
+  <h3>Women and men in Beautify</h3>
+  <p>When a photo with several people is open in Beautify, the app may guess whether each person looks like a woman or a man, so you can apply effects to one group. The guess can be wrong, you can correct it, and it is not saved.</p>
+  <p>This information never leaves your device. It is excluded from Android cloud backup and from device-to-device transfer, and it is removed when you uninstall the app or clear its data. Pictures and videos you save from the app, such as edits, collages, movies and smaller copies, are ordinary files in your gallery and stay until you delete them.</p>
 
   <h2>3. Permissions and why they are used</h2>
   <table>
     <tr><th>Permission</th><th>Why</th></tr>
     <tr><td>Photos and videos</td><td>To show, organize, search, edit and clean up your library. You can grant access to all or only selected items.</td></tr>
-    <tr><td>Photo location</td><td>To read the location saved in your photos, for trips and place search. Used on the device only.</td></tr>
+    <tr><td>Photo location</td><td>To read the location saved in your photos, for trips, place search, writing the place on a photo when you ask for it, and keeping it in smaller copies. Used on the device only.</td></tr>
     <tr><td>Microphone</td><td>Only when you tap the microphone for voice search. Speech is converted to text by your phone's built-in, on-device speech recognizer. Audio is not recorded or stored by the app.</td></tr>
-    <tr><td>Notifications</td><td>To show indexing progress and when a movie is ready.</td></tr>
+    <tr><td>Notifications</td><td>To show progress while photos are scanned or shrunk, and when a movie is ready.</td></tr>
     <tr><td>Fingerprint / face / screen lock</td><td>To unlock the app and the Locked folder. Android checks your biometrics; the app never receives your fingerprint or face data.</td></tr>
-    <tr><td>Foreground service, wake lock, start at boot</td><td>To finish analyzing your library in the background, mainly while charging.</td></tr>
+    <tr><td>Foreground service, wake lock, start at boot</td><td>To scan your library, and to shrink photos you chose, in the background.</td></tr>
     <tr><td>Folder access (optional)</td><td>If you turn on "Show WhatsApp photos", you choose a folder in Android's own picker and the app reads images from it.</td></tr>
   </table>
 
@@ -88,13 +94,22 @@
   <p>Photos you move to the Locked folder are encrypted on your device with a key held in Android's hardware-backed Keystore. Private backups are encrypted files protected by a password you choose; you decide where to save them (for example a USB drive, SD card or computer). We never receive your photos, backups or passwords, and cannot recover a forgotten backup password.</p>
 
   <h2>5. Sharing</h2>
-  <p>The app shares a photo only when you tap Share and choose another app. By default it removes GPS location from shared photos; you can change this in Settings. What happens after that is governed by the app you share to.</p>
+  <p>The app shares a photo only when you tap Share and choose another app. By default it removes GPS location from shared photos; you can change this in Settings. This does not remove a location you have written on the picture itself with the Text tool: anyone who sees the photo can read it. What happens after that is governed by the app you share to.</p>
 
   <h2>6. Donations</h2>
   <p>Settings may show a Donate button. It opens a donation page in your web browser, run by a payment provider. Any details you enter there go to that provider under its own privacy policy; Gallery AI never receives them. Donating is optional and unlocks nothing in the app.</p>
 
-  <h2>7. Third-party components</h2>
-  <p>The app includes on-device machine-learning libraries (Google ML Kit and LiteRT) and bundled models. They run entirely on your phone. Because the app has no internet permission, these components cannot send data from it. The offline place names use GeoNames data (CC BY 4.0).</p>
+  <h2>7. AI models, licenses and other components</h2>
+  <p>The AI models come with the app and run entirely on your phone. Nothing is downloaded or sent when you use them, and your photos are never used to train them. Because the app has no internet permission, none of these components can send data from it.</p>
+  <table>
+    <tr><th>Component</th><th>Used for</th><th>License</th></tr>
+    <tr><td>OpenCLIP ViT-B/32</td><td>Search by description, and suggestions such as pets and sensitive photos</td><td><a href="https://github.com/mlfoundations/open_clip">MIT License</a></td></tr>
+    <tr><td>SFace (OpenCV Zoo)</td><td>Grouping faces in People</td><td><a href="https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface">Apache License 2.0</a></td></tr>
+    <tr><td>Google ML Kit</td><td>Finding faces, reading text, separating people from the background</td><td><a href="https://developers.google.com/ml-kit/terms">ML Kit Terms of Service</a></td></tr>
+    <tr><td>LiteRT</td><td>Running the models</td><td><a href="https://github.com/google-ai-edge/LiteRT">Apache License 2.0</a></td></tr>
+    <tr><td>GeoNames</td><td>Offline place names</td><td><a href="https://www.geonames.org">CC BY 4.0</a></td></tr>
+  </table>
+  <p>OpenCLIP and SFace were converted and compressed to run on phones. Their full license texts are in the app under Settings, "AI models". The makers of these components do not receive any information from Gallery AI.</p>
 
   <h2>8. Children</h2>
   <p>Gallery AI is a general-audience photo app and is not directed at children under 13. Since we collect no data, we do not knowingly collect information from anyone, including children.</p>
